@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">K10 dinner app icon</title>
+  <desc id="desc">A bowl and route mark for the K10 dinner decision app.</desc>
+  <rect width="512" height="512" rx="88" fill="#145c63"/>
+  <path d="M130 260h252c-8 79-60 132-126 132s-118-53-126-132Z" fill="#fff7e3"/>
+  <path d="M118 240h276" fill="none" stroke="#fff7e3" stroke-width="30" stroke-linecap="round"/>
+  <path d="M174 395h164" fill="none" stroke="#fff7e3" stroke-width="24" stroke-linecap="round"/>
+  <path d="M190 120c0 27 22 27 22 54s-22 27-22 54" fill="none" stroke="#f2bd4b" stroke-width="22" stroke-linecap="round"/>
+  <path d="M256 104c0 31 24 31 24 62s-24 31-24 62" fill="none" stroke="#f2bd4b" stroke-width="22" stroke-linecap="round"/>
+  <path d="M322 120c0 27 22 27 22 54s-22 27-22 54" fill="none" stroke="#f2bd4b" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="386" cy="134" r="42" fill="#bc553f"/>
+  <path d="M386 112v44" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+  <path d="M364 134h44" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+</svg>

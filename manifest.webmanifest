@@ -1,0 +1,17 @@
+{
+  "name": "K10 晚餐決策器",
+  "short_name": "K10 晚餐",
+  "description": "日月光高雄廠 K10 下班晚餐決策工具。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f7f8",
+  "theme_color": "#145c63",
+  "icons": [
+    {
+      "src": "assets/k10-dinner-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

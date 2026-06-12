@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="日月光高雄廠 K10 下班晚餐決策工具，依預算、交通、心情與最近紀錄推薦今晚晚餐。"
+    />
+    <meta name="theme-color" content="#145c63" />
+    <title>K10 晚餐決策器</title>
+    <link rel="icon" href="assets/k10-dinner-icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest?v=maps2" />
+    <link rel="stylesheet" href="styles.css?v=maps2" />
+    <script src="data.js?v=maps2" defer></script>
+    <script src="app.js?v=maps2" defer></script>
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="icon-bike" viewBox="0 0 24 24">
+        <circle cx="5.5" cy="17.5" r="3.5"></circle>
+        <circle cx="18.5" cy="17.5" r="3.5"></circle>
+        <path d="M7 17.5h4l3-7h2"></path>
+        <path d="M11 17.5 8.5 11H6"></path>
+        <path d="m11 17.5 5-6.5"></path>
+        <path d="M13 8h3"></path>
+      </symbol>
+      <symbol id="icon-bowl" viewBox="0 0 24 24">
+        <path d="M4 11h16"></path>
+        <path d="M6 11a6 6 0 0 0 12 0"></path>
+        <path d="M8 20h8"></path>
+        <path d="M8 4c0 1.4 1 1.4 1 2.8S8 8.2 8 9"></path>
+        <path d="M12 4c0 1.4 1 1.4 1 2.8S12 8.2 12 9"></path>
+        <path d="M16 4c0 1.4 1 1.4 1 2.8S16 8.2 16 9"></path>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6"></path>
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 7v5l3 2"></path>
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 3v12"></path>
+        <path d="m7 10 5 5 5-5"></path>
+        <path d="M5 21h14"></path>
+      </symbol>
+      <symbol id="icon-filter" viewBox="0 0 24 24">
+        <path d="M4 6h16"></path>
+        <path d="M7 12h10"></path>
+        <path d="M10 18h4"></path>
+      </symbol>
+      <symbol id="icon-map" viewBox="0 0 24 24">
+        <path d="m9 18-6 3V6l6-3 6 3 6-3v15l-6 3-6-3Z"></path>
+        <path d="M9 3v15"></path>
+        <path d="M15 6v15"></path>
+      </symbol>
+      <symbol id="icon-navigation" viewBox="0 0 24 24">
+        <path d="M12 21 21 3 3 12l8 1 1 8Z"></path>
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14"></path>
+        <path d="M5 12h14"></path>
+      </symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24">
+        <path d="M20 11a8 8 0 0 0-14.7-4.4L3 9"></path>
+        <path d="M3 4v5h5"></path>
+        <path d="M4 13a8 8 0 0 0 14.7 4.4L21 15"></path>
+        <path d="M16 15h5v5"></path>
+      </symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <path d="m12 3 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.4-4.2 6-.9L12 3Z"></path>
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16"></path>
+        <path d="M10 11v6"></path>
+        <path d="M14 11v6"></path>
+        <path d="M6 7l1 14h10l1-14"></path>
+        <path d="M9 7V4h6v3"></path>
+      </symbol>
+      <symbol id="icon-upload" viewBox="0 0 24 24">
+        <path d="M12 21V9"></path>
+        <path d="m7 14 5-5 5 5"></path>
+        <path d="M5 3h14"></path>
+      </symbol>
+      <symbol id="icon-wallet" viewBox="0 0 24 24">
+        <path d="M4 7h16v13H4z"></path>
+        <path d="M4 7V5h13v2"></path>
+        <path d="M16 13h4"></path>
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">
+          <svg><use href="#icon-bowl"></use></svg>
+        </div>
+        <div>
+          <p class="eyebrow">ASE K10 After-work</p>
+          <h1>K10 晚餐決策器</h1>
+        </div>
+        <p class="today" id="todayLabel"></p>
+      </header>
+
+      <main class="layout">
+        <section class="decision-panel" aria-labelledby="decisionTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Tonight</p>
+              <h2 id="decisionTitle">今晚推薦</h2>
+            </div>
+            <div class="score-pill" id="scorePill">待選</div>
+          </div>
+
+          <article class="result-card" id="resultCard" aria-live="polite">
+            <div class="result-visual">
+              <span id="resultEmoji">🍱</span>
+            </div>
+            <div class="result-copy">
+              <p class="result-kicker" id="resultKicker">按下決定</p>
+              <h3 id="resultTitle">下班快速決定晚餐</h3>
+              <p id="resultReason">依預算、交通、心情、份量與最近紀錄加權推薦。</p>
+              <div class="result-links" id="resultLinks" aria-label="推薦店家地圖連結"></div>
+            </div>
+          </article>
+
+          <div class="fact-row" id="resultFacts">
+            <span>
+              <svg><use href="#icon-map"></use></svg>
+              <b>起點</b> K10 / 楠梓科技園區
+            </span>
+            <span>
+              <svg><use href="#icon-wallet"></use></svg>
+              <b>預算</b> 尚未選定
+            </span>
+            <span>
+              <svg><use href="#icon-clock"></use></svg>
+              <b>時間</b> 尚未選定
+            </span>
+          </div>
+
+          <div class="primary-actions">
+            <button class="button primary" id="pickButton" type="button">
+              <svg><use href="#icon-refresh"></use></svg>
+              決定今晚
+            </button>
+            <button class="button" id="acceptButton" type="button" disabled>
+              <svg><use href="#icon-check"></use></svg>
+              今天吃這個
+            </button>
+            <a
+              class="button map-action disabled"
+              id="routeButton"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-disabled="true"
+            >
+              <svg><use href="#icon-navigation"></use></svg>
+              導航
+            </a>
+            <button class="icon-button" id="skipButton" type="button" title="今日排除" disabled>
+              <svg><use href="#icon-filter"></use></svg>
+            </button>
+          </div>
+
+          <div class="control-grid" aria-label="晚餐條件">
+            <fieldset>
+              <legend>交通</legend>
+              <div class="segmented">
+                <label>
+                  <input type="radio" name="transport" value="walk" />
+                  <span>走路</span>
+                </label>
+                <label>
+                  <input type="radio" name="transport" value="scooter" checked />
+                  <span>機車</span>
+                </label>
+                <label>
+                  <input type="radio" name="transport" value="mrt" />
+                  <span>捷運</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>預算</legend>
+              <div class="segmented">
+                <label>
+                  <input type="radio" name="budget" value="120" />
+                  <span>$120</span>
+                </label>
+                <label>
+                  <input type="radio" name="budget" value="180" checked />
+                  <span>$180</span>
+                </label>
+                <label>
+                  <input type="radio" name="budget" value="280" />
+                  <span>$280</span>
+                </label>
+                <label>
+                  <input type="radio" name="budget" value="420" />
+                  <span>$420</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <label class="field">
+              <span>心情</span>
+              <select id="moodSelect">
+                <option value="any">都可以</option>
+                <option value="rice">想吃飯</option>
+                <option value="noodle">想吃麵</option>
+                <option value="soup">想喝湯</option>
+                <option value="spicy">想吃辣</option>
+                <option value="light">清爽一點</option>
+                <option value="snack">小吃宵夜</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>狀態</span>
+              <select id="hungerSelect">
+                <option value="normal">正常餓</option>
+                <option value="light">不太餓</option>
+                <option value="hungry">很餓</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>節奏</span>
+              <select id="paceSelect">
+                <option value="quick">快點吃</option>
+                <option value="relaxed">慢慢吃</option>
+                <option value="late">偏晚下班</option>
+              </select>
+            </label>
+
+            <div class="toggle-stack">
+              <label class="toggle">
+                <input id="avoidRecentToggle" type="checkbox" checked />
+                <span>避開最近吃過</span>
+              </label>
+              <label class="toggle">
+                <input id="rainToggle" type="checkbox" />
+                <span>雨天 / 懶得停車</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <section class="tool-panel" aria-labelledby="shortlistTitle">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">Ranking</p>
+                <h2 id="shortlistTitle">候選清單</h2>
+              </div>
+              <span class="count-badge" id="candidateCount">0</span>
+            </div>
+            <div class="search-row">
+              <input id="searchInput" type="search" placeholder="搜尋飯、麵、夜市、右昌..." />
+            </div>
+            <div class="option-list" id="candidateList"></div>
+          </section>
+
+          <section class="tool-panel" aria-labelledby="historyTitle">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">Log</p>
+                <h2 id="historyTitle">最近紀錄</h2>
+              </div>
+              <button class="icon-button" id="clearHistoryButton" type="button" title="清除紀錄">
+                <svg><use href="#icon-trash"></use></svg>
+              </button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </section>
+        </aside>
+
+        <section class="manager-panel" aria-labelledby="managerTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Personal List</p>
+              <h2 id="managerTitle">我的晚餐選項</h2>
+            </div>
+            <div class="data-actions">
+              <button class="icon-button" id="exportButton" type="button" title="匯出資料">
+                <svg><use href="#icon-download"></use></svg>
+              </button>
+              <label class="icon-button file-button" title="匯入資料">
+                <input id="importInput" type="file" accept="application/json" />
+                <svg><use href="#icon-upload"></use></svg>
+              </label>
+            </div>
+          </div>
+
+          <form class="add-form" id="addForm">
+            <label class="field">
+              <span>名稱</span>
+              <input name="title" required maxlength="32" placeholder="例：常去牛肉麵" />
+            </label>
+            <label class="field">
+              <span>區域</span>
+              <input name="area" required maxlength="32" placeholder="例：右昌 / 後昌路" />
+            </label>
+            <label class="field">
+              <span>類型</span>
+              <select name="mood">
+                <option value="rice">飯類</option>
+                <option value="noodle">麵類</option>
+                <option value="soup">湯品</option>
+                <option value="spicy">辣味</option>
+                <option value="light">清爽</option>
+                <option value="snack">小吃</option>
+                <option value="any">都可</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>平均預算</span>
+              <input name="budget" type="number" min="40" max="1000" step="10" value="150" />
+            </label>
+            <label class="field">
+              <span>機車分鐘</span>
+              <input name="minutes" type="number" min="1" max="60" step="1" value="8" />
+            </label>
+            <label class="field map-field">
+              <span>Google Maps</span>
+              <input name="mapQuery" maxlength="180" placeholder="店名或 Google Maps 連結" />
+            </label>
+            <button class="button primary" type="submit">
+              <svg><use href="#icon-plus"></use></svg>
+              新增
+            </button>
+          </form>
+
+          <div class="option-grid" id="placeGrid"></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
